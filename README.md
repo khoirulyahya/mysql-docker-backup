@@ -80,9 +80,30 @@ LOCAL_RETENTION=7
 GDRIVE_RETENTION=5
 ```
 
-**4. Authenticate gdrive CLI**
+**4. Install and authenticate gdrive CLI**
 
-Follow the [gdrive authentication guide](https://github.com/glotlabs/gdrive) to authorize access to your Google Drive.
+Download and install the binary:
+
+```bash
+cd /tmp
+wget https://github.com/glotlabs/gdrive/releases/download/3.9.1/gdrive_linux-x64.tar.gz
+tar -xzf gdrive_linux-x64.tar.gz
+chmod +x gdrive
+sudo mv gdrive /usr/local/bin/
+```
+
+OAuth authentication on a headless server (no browser) requires two terminals:
+
+- **Terminal A** — run `gdrive account add`, which starts a local server at `localhost:8085` waiting for the OAuth callback
+- Your browser will be redirected to `http://127.0.0.1:8085/?code=...` — this will fail to load because the server is on your VPS, not your local machine
+- Copy that full redirect URL from the browser address bar
+- **Terminal B** — simulate the callback from inside the server using curl:
+
+```bash
+curl "http://127.0.0.1:8085/?code=YOUR_CODE_HERE&scope=..."
+```
+
+Terminal A will complete the authentication once it receives the request.
 
 **5. Schedule with cron**
 
