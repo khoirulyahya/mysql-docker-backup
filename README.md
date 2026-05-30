@@ -28,10 +28,10 @@ GDrive Retention: keep last 5
 ## File Structure
 
 ```
-/usr/local/bin/
-├── telegram.sh                  # Telegram notification helper (sourced by other scripts)
-└── backup-scripts/
-    └── db-backup.sh             # Main backup script
+mysql-docker-backup/
+├── README.md
+├── telegram.sh
+└── db-backup.sh
 ```
 
 ## Requirements
